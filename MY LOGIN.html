@@ -3,148 +3,319 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="MY LOGIN, an interactive front-end concept for Nitin Mishra, US IT Recruiter.">
-<title>MY LOGIN | Nitin Mishra</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23261d2e'/%3E%3Ccircle cx='32' cy='29' r='13' fill='none' stroke='%23decaff' stroke-width='5'/%3E%3Cpath d='M32 42v9m-9 0h18' stroke='%23e8bd9c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Nitin Mishra | US IT Recruiter</title>
+<meta name="description" content="Nitin Mishra, US IT Recruiter. A pull-cord lighting interface.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
-:root{color-scheme:dark;--night:#151119;--stage:#211929;--border:#3c3044;--ink:#fcf7ef;--quiet:#c8b9ce;--glow:#dfcaff;--peach:#e9b99b;--paper:#fcf6ec;--paper-ink:#2e2436;--ease:cubic-bezier(.2,.73,.24,1);font:500 15px/1.55 Manrope,system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 12% 88%,#292035 0%,transparent 56%),var(--night);color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #8a5bbf;outline-offset:3px}button:disabled{cursor:default}svg{display:block}
-.shell{width:min(1140px,100% - 56px);margin:auto;padding:38px 0 24px}.mast{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:25px}.signature{display:flex;align-items:center;gap:13px}.monogram{display:grid;place-items:center;width:42px;height:42px;border:1px solid #705b79;border-radius:50%;font:700 21px/1 "Cormorant Garamond",Georgia,serif;color:var(--glow)}.signature strong{display:block;font-weight:800}.signature small{display:block;color:var(--quiet);font-size:.78rem}.series{color:var(--quiet);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
-.studio{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:start;border:1px solid var(--border);border-radius:30px;overflow:hidden;background:#1b1520;box-shadow:0 32px 90px #0c080e7d}.scene{position:relative;isolation:isolate;min-height:585px;padding:34px clamp(24px,4vw,48px);overflow:hidden;background:linear-gradient(155deg,#261d2e,#1b1621 72%);border-right:1px solid var(--border);display:flex;flex-direction:column}.scene::after{position:absolute;content:"";inset:0;z-index:-1;background:radial-gradient(ellipse at 68% 58%,#8f64b35e,transparent 65%);opacity:0;transition:opacity .68s var(--ease)}.lit .scene::after{opacity:1}.scene-title{position:relative;z-index:1;max-width:440px}.eyebrow,.legend{font-size:.67rem;text-transform:uppercase;letter-spacing:.2em;font-weight:800}.eyebrow{margin:0 0 7px;color:var(--peach)}h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:.94;margin:0;letter-spacing:-.03em}h1{font-size:clamp(4rem,8.3vw,7.7rem);font-weight:700}h1 span{color:var(--glow)}.lede{color:var(--quiet);margin:12px 0 0;max-width:24ch}.scene-title>*{animation:appear .58s var(--ease) both}.scene-title h1{animation-delay:.07s}.scene-title .lede{animation-delay:.2s}@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-.orbit{width:min(95%,445px);height:auto;margin:-37px -8px -10px auto;overflow:visible;pointer-events:none}.shade-halo{opacity:0;transform-origin:65% 43%;transform:scale(.91);transition:opacity .65s var(--ease),transform .8s var(--ease)}.lit .shade-halo{opacity:1;transform:none}.filament{opacity:.24;transition:opacity .42s ease}.lit .filament{opacity:1}.ground-light{opacity:0;transition:opacity .65s ease}.lit .ground-light{opacity:.73}.control{position:relative;z-index:1;display:flex;align-items:center;gap:13px;width:max-content;max-width:100%;padding:10px 15px 10px 10px;border-radius:99px;border:1px solid #6b5378;background:#241b2de8;color:var(--ink);font-weight:800;font-size:.83rem;text-align:left}.control:hover{background:#35253e}.status-orb{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#473650;color:var(--glow)}.lit .status-orb{background:var(--glow);color:#3c2954;box-shadow:0 0 22px #d6b5ff8c}.scene-foot{margin-top:auto}.scene-foot p{margin:9px 0 0;font-size:.74rem;color:var(--quiet)}
-.desk{padding:clamp(20px,3.4vw,43px);display:grid;min-height:585px;align-content:start}.slot{display:grid}.standby,.portal{grid-area:1/1;min-width:0;align-self:start;border-radius:22px}.standby{display:grid;align-content:center;justify-items:center;text-align:center;gap:12px;padding:38px 18px;min-height:440px;border:1px dashed #624f6c;color:var(--quiet);transition:opacity .24s ease,visibility 0s}.standby svg{color:#ad94bc}.standby strong{font:700 33px/1 "Cormorant Garamond",Georgia,serif;color:#f0e7f4}.standby p{font-size:.83rem;margin:0;max-width:25ch}.lit .standby{opacity:0;visibility:hidden;transition:opacity .26s ease,visibility 0s .26s}
-.portal{color-scheme:light;background:var(--paper);color:var(--paper-ink);padding:clamp(21px,3vw,35px);border:1px solid #fff9ed;box-shadow:0 22px 47px #10091560;opacity:0;visibility:hidden;transform:translateY(7px);transition:opacity .24s ease,transform .3s var(--ease),visibility 0s .3s}.lit .portal{visibility:visible;opacity:1;transform:none;transition:opacity .42s ease .14s,transform .42s var(--ease) .14s,visibility 0s}.portal h2{font-size:clamp(2.45rem,4.3vw,3.45rem);font-weight:700}.portal .legend{margin:0 0 9px;color:#694b85}.detail{margin:8px 0 18px;color:#5c5062;font-size:.84rem}.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:1px solid #dacde0;border-radius:12px;background:#eee4ee;padding:4px;margin-bottom:16px}.modes button{border:0;border-radius:8px;padding:7px 4px;background:transparent;color:#5c4b65;font-size:.82rem;font-weight:800}.modes button[aria-pressed="true"]{background:#fffdf9;box-shadow:0 1px 4px #31224016;color:#38254b}
-.fields{display:grid;gap:10px}.name-row{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .31s var(--ease),opacity .17s ease}.name-row>div{overflow:hidden}.name-row .field{margin-bottom:10px}.portal[data-mode="signup"] .name-row{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .31s var(--ease),opacity .22s .08s}.fields .name-row{margin-bottom:-10px}.field{display:grid;gap:4px;font-size:.76rem;font-weight:800}.field input{width:100%;border:1px solid #cfbfd4;border-radius:10px;background:#fffdfa;color:var(--paper-ink);padding:9px 11px;min-height:41px;font-size:.85rem;font-weight:600}.field input::placeholder{color:#796a80}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.primary,.secondary{border-radius:10px;padding:10px 13px;font-size:.79rem;font-weight:800}.primary{flex:1 1 130px;border:1px solid #51336b;background:#51336b;color:#fff}.primary:hover{background:#3c2353}.secondary{border:1px solid #c8bad0;background:transparent;color:#4f3265}.secondary:hover{background:#f1e8f2}.notice{margin:13px 0 0;padding-top:11px;border-top:1px solid #e7dce8;color:#625469;font-size:.71rem}.message{min-height:1.4em;margin:5px 0 0;color:#4c3466;font-weight:800;font-size:.76rem}
-.endcap{display:flex;justify-content:space-between;gap:14px;padding-top:14px;color:var(--quiet);font-size:.72rem}.endcap span:last-child{color:var(--peach)}
-@keyframes mobile-reveal{from{opacity:0}to{opacity:1}}
-@media(max-width:760px){.shell{width:calc(100% - 28px);padding-top:18px}.mast{padding-bottom:14px}.studio{grid-template-columns:1fr;border-radius:22px}.scene{min-height:0;border-right:0;border-bottom:1px solid var(--border);padding:24px}.orbit{width:min(74%,337px);margin:-36px -3px -7px auto}.desk{min-height:0;padding:17px}.standby{min-height:200px}.studio:not(.lit) .portal{display:none}.portal,.lit .portal{transform:none}.lit .portal{animation:mobile-reveal .38s ease .12s both}.scene-foot p{margin-top:7px}.endcap{font-size:.64rem}}
-@media(max-width:390px){.orbit{margin-top:-10px}.series{display:none}.lede{font-size:.84rem}.scene{padding:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{color-scheme:dark;--accent:181,194,205;--ink:#edeeef;--muted:#aeb4bd;--canvas:#101217;--pace:cubic-bezier(.19,.7,.24,1);font:400 15px/1.52 "DM Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100svh;background:var(--canvas);color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:4px}
+#galaxy{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.58;transition:opacity .55s ease}
+.lit #galaxy{opacity:.75}.power-cut #galaxy{visibility:hidden}.power-cut::after{content:"";position:fixed;inset:0;background:#000;z-index:99}
+.shell{position:relative;z-index:1;width:min(960px,calc(100% - 32px));margin:auto;min-height:100svh;padding:38px 0 33px}
+.identity{text-align:center;padding:10px 0 20px}
+.identity h1{margin:0;font-size:clamp(2.3rem,6vw,4.15rem);font-weight:500;letter-spacing:-.062em;line-height:1.05;color:#ecebe8}
+.identity p{margin:12px 0 0;font-size:.82rem;font-weight:600;letter-spacing:.18em;color:rgb(var(--accent));transition:color .48s}
+.stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.05fr);justify-items:center;align-items:center;gap:clamp(22px,6vw,86px);padding:34px 14px 24px}
+body:not(.lit) .shell{display:grid;align-items:center}
+body:not(.lit) .stage{grid-template-columns:minmax(0,1fr);padding:0}
+body:not(.lit) .identity,body:not(.lit) .card{display:none}
+.lit .identity{animation:arrive .62s var(--pace) both}
+.lit .card{animation:arrive .57s .2s var(--pace) both}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lamp-set{--pull:0px;position:relative;width:min(320px,74vw);aspect-ratio:320/270;transform-origin:center;isolation:isolate}
+.pull-lamp{width:100%;height:100%;overflow:visible;display:block}
+.lamp-spill{opacity:0;transition:opacity .6s var(--pace)}
+.lit .lamp-spill{opacity:.84}
+.lit-glass{opacity:0;transition:opacity .44s ease}
+.lit .lit-glass{opacity:.92}
+body:not(.lit) .pull-lamp :is(path,rect,ellipse):not(.lamp-spill):not(.lit-glass){fill:none;stroke:#84909d;stroke-width:1;stroke-opacity:.72;vector-effect:non-scaling-stroke}
+.pull-line{position:absolute;left:67%;top:49%;width:2px;height:calc(22% + var(--pull));transform:translateX(-50%);background:repeating-linear-gradient(#afb8c3 0 3px,transparent 3px 5px);pointer-events:none}
+.pull-handle{position:absolute;top:71%;left:67%;width:48px;height:48px;transform:translate(-50%,calc(-50% + var(--pull)));display:grid;place-items:center;padding:0;background:transparent;border:0;border-radius:50%;cursor:grab;touch-action:none}
+.pull-handle span{height:17px;width:13px;border-radius:7px;border:1px solid #bbc4cc;background:#1b2129;box-shadow:0 0 0 5px #aab7c218;transition:background .5s,box-shadow .5s}
+.pull-handle:active{cursor:grabbing}.lit .pull-handle span{background:rgb(var(--accent));box-shadow:0 0 19px rgba(var(--accent),.45)}
+.pull-caption{position:absolute;inset:auto 0 0;margin:0;text-align:center;color:#f5f5f58a;font-size:.77rem;letter-spacing:.09em;pointer-events:none}
+.card{width:min(100%,404px);padding:25px clamp(19px,4vw,30px);border:1px solid #393f49;border-radius:23px;background:linear-gradient(148deg,#252a33fa,#191d25fa);box-shadow:0 24px 65px #05060999}
+.card-bar{display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:32px}
+.status{color:rgb(var(--accent));font-size:.68rem;font-weight:700;letter-spacing:.14em}
+.power-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.power-actions button{min-height:32px;white-space:nowrap;border-radius:8px;border:1px solid #545b66;color:var(--ink);background:transparent;padding:4px 9px;font-size:.76rem}
+.power-actions button:hover{background:#373d47}
+.card h2{font-size:clamp(1.7rem,4vw,2.15rem);line-height:1.08;margin:18px 0 8px;font-weight:500;letter-spacing:-.04em}
+.muted{font-size:.82rem;color:var(--muted);margin:0 0 14px}
+.modes{display:flex;gap:5px;padding:4px;margin:15px 0 14px;background:#12161d;border-radius:10px}
+.modes button{flex:1;padding:7px 8px;border:0;border-radius:7px;background:none;color:var(--muted);font-size:.82rem;font-weight:600}
+.modes button[aria-pressed="true"]{background:#303640;color:rgb(var(--accent))}
+.fields{display:grid;gap:10px}.name-row{display:grid;grid-template-rows:0fr;opacity:0;margin-bottom:-10px;transition:grid-template-rows .34s var(--pace),opacity .16s}
+.name-row>div{overflow:hidden}.name-row .field{margin-bottom:10px}
+.card[data-mode="signup"] .name-row{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .34s var(--pace),opacity .26s .08s}
+.field{display:grid;gap:5px;font-size:.79rem;font-weight:600}.field input{min-width:0;width:100%;min-height:43px;border:1px solid #4b5360;border-radius:10px;background:#151920;color:var(--ink);padding:9px 11px}
+.field input::placeholder{color:#9da4ae}.action{margin-top:15px;width:100%;min-height:43px;border:0;border-radius:10px;background:rgb(var(--accent));color:#141820;font-weight:700;transition:background .48s}
+.notice{margin:10px 0 0;color:var(--muted);font-size:.73rem}
+.message{margin:6px 0 0;font-size:.77rem;color:#eed1c1;min-height:1.4em}
+@media(max-width:720px){.shell{padding-top:26px}.stage{grid-template-columns:1fr;gap:11px;padding-top:6px}.identity{padding-bottom:9px}.lamp-set{width:min(275px,65vw)}.card{margin-inline:auto}.lit .card{animation-name:appear}@keyframes appear{from{opacity:0}to{opacity:1}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="shell">
-  <header class="mast">
-    <div class="signature"><span class="monogram" aria-hidden="true">NM</span><div><strong>Nitin Mishra</strong><small>US IT Recruiter</small></div></div>
-    <span class="series">Portfolio concept / 01</span>
-  </header>
-  <main class="studio" id="studio">
-    <section class="scene" aria-labelledby="project-title">
-      <div class="scene-title"><p class="eyebrow">The After Hours Studio</p><h1 id="project-title">MY <span>LOGIN</span></h1><p class="lede">Turn on the lamp to open the demo.</p></div>
-      <svg class="orbit" viewBox="0 0 460 323" aria-hidden="true">
-        <defs>
-          <radialGradient id="ambient"><stop stop-color="#e5cbff" stop-opacity=".75"/><stop offset=".48" stop-color="#a270d2" stop-opacity=".28"/><stop offset="1" stop-color="#9d6ac9" stop-opacity="0"/></radialGradient>
-          <linearGradient id="alloy" x2="1" y2="1"><stop stop-color="#d9bacb"/><stop offset=".45" stop-color="#755d7e"/><stop offset="1" stop-color="#3c2d4d"/></linearGradient>
-          <linearGradient id="tint" x2="1" y2="1"><stop stop-color="#fff2df"/><stop offset=".46" stop-color="#e5cfff"/><stop offset="1" stop-color="#a273d6"/></linearGradient>
-        </defs>
-        <ellipse class="shade-halo" cx="303" cy="137" rx="149" ry="128" fill="url(#ambient)"/>
-        <ellipse class="ground-light" cx="282" cy="288" rx="173" ry="25" fill="url(#ambient)"/>
-        <path d="M57 294H414" stroke="#55405e" stroke-width="1"/>
-        <path d="M245 278V171M245 278h60" stroke="url(#alloy)" stroke-width="11" stroke-linecap="round"/>
-        <rect x="198" y="276" width="139" height="14" rx="7" fill="#5a4568" stroke="#8b7192"/>
-        <path d="M244 172c0-18 15-28 32-28h20" fill="none" stroke="#856b90" stroke-width="12" stroke-linecap="round"/>
-        <g transform="rotate(-14 312 139)">
-          <ellipse cx="312" cy="139" rx="73" ry="90" fill="none" stroke="#160f1f" stroke-width="19"/>
-          <ellipse cx="312" cy="139" rx="73" ry="90" fill="none" stroke="url(#alloy)" stroke-width="15"/>
-          <ellipse class="filament" cx="312" cy="139" rx="72" ry="89" fill="none" stroke="url(#tint)" stroke-width="6"/>
-        </g>
-        <path d="M90 270h92m-79 9h74m-67 7h54" stroke="#745b7e" stroke-width="1" opacity=".48"/>
-        <circle cx="386" cy="67" r="2" fill="#e9b99b" opacity=".75"/>
-        <path d="M399 89v12m-6-6h12" stroke="#d8bee6" opacity=".67"/>
-      </svg>
-      <div class="scene-foot">
-        <button type="button" class="control" id="switch" aria-controls="portal" aria-expanded="false"><span class="status-orb" aria-hidden="true">◐</span><span id="switch-caption">Turn lamp on</span></button>
+<canvas id="galaxy" aria-hidden="true"></canvas>
+<main class="shell">
+<header class="identity" id="identity" aria-hidden="true">
+  <h1>Nitin Mishra</h1><p>US IT Recruiter</p>
+</header>
+<div class="stage">
+<div class="lamp-set" id="lamp-set">
+        <svg class="pull-lamp" viewBox="0 0 320 270" aria-hidden="true">
+          <defs>
+            <linearGradient id="smoked" x2="1" y2="1"><stop stop-color="#615877"/><stop offset=".55" stop-color="#32283d"/><stop offset="1" stop-color="#231b2d"/></linearGradient>
+            <radialGradient id="glass"><stop stop-color="#f6f5f0"/><stop offset=".62" stop-color="rgb(var(--accent))"/><stop offset="1" stop-color="#65727d"/></radialGradient>
+            <radialGradient id="spill"><stop stop-color="rgb(var(--accent))" stop-opacity=".6"/><stop offset="1" stop-color="rgb(var(--accent))" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse class="lamp-spill" cx="160" cy="157" rx="151" ry="110" fill="url(#spill)"/>
+          <path d="M160 9v45" stroke="#716481" stroke-width="4"/><rect x="139" y="7" width="42" height="7" rx="3.5" fill="#766581"/>
+          <rect x="150" y="48" width="20" height="22" rx="5" fill="#c6a490"/>
+          <path d="M85 111c0-27 29-44 75-44s75 17 75 44v18H85z" fill="url(#smoked)" stroke="#8c7597"/>
+          <path d="M103 101c9-12 28-19 51-20" fill="none" stroke="#b4a1c9" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="160" cy="129" rx="75" ry="16" fill="#594563"/>
+          <path class="lit-glass" d="M112 131a48 30 0 0 0 96 0z" fill="url(#glass)"/>
+          <ellipse cx="160" cy="128" rx="75" ry="15" fill="none" stroke="#b394af" stroke-width="1.5"/>
+        </svg>
+        <span class="pull-line" aria-hidden="true"></span>
+        <button type="button" class="pull-handle" id="switch" aria-label="Pull cord to turn lamp on" aria-controls="access" aria-expanded="false"><span aria-hidden="true"></span></button>
+        <p class="pull-caption" id="switch-caption">pull the cord to start</p>
       </div>
-    </section>
-    <section class="desk" aria-label="Login demo panel">
-      <div class="slot">
-        <div class="standby" id="standby">
-          <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor"/><path d="M20 10v20m-10-10h20" stroke="currentColor" opacity=".45"/><circle cx="20" cy="20" r="5" fill="none" stroke="currentColor"/></svg>
-          <strong>On standby</strong><p>Switch on the light to try the login and sign-up flows.</p>
-        </div>
-        <section class="portal" id="portal" data-mode="login" aria-labelledby="portal-title" aria-hidden="true" inert>
-          <p class="legend">Interactive demo</p><h2 id="portal-title">Welcome back</h2><p class="detail" id="portal-detail">Try the sign-in flow with sample details.</p>
-          <div class="modes" role="group" aria-label="Choose a demo">
-            <button type="button" id="login-mode" aria-pressed="true">Sign in</button>
-            <button type="button" id="signup-mode" aria-pressed="false">Sign up</button>
-          </div>
-          <form id="demo-form" autocomplete="off" novalidate>
-            <div class="fields">
-              <div class="name-row" id="name-row" aria-hidden="true" inert><div><label class="field">Demo name<input id="demo-name" type="text" placeholder="Sample User" disabled></label></div></div>
-              <label class="field">Demo email<input id="demo-mail" type="email" placeholder="sample@example.com" autocomplete="off"></label>
-              <label class="field">Demo password<input id="demo-pass" type="password" placeholder="Use a sample password" autocomplete="off"></label>
-            </div>
-            <div class="actions"><button type="submit" class="primary" id="form-action">Try sign in</button><button type="button" class="secondary" id="sample">Use sample details</button></div>
-            <p class="notice">Front-end demo only. Don’t enter a real password.</p>
-            <p class="message" id="message" role="status" aria-live="polite"></p>
-          </form>
-        </section>
+<section class="card" id="access" data-mode="login" aria-hidden="true" aria-label="Account access" inert>
+  <div class="card-bar"><span class="status">ACCOUNT ACCESS</span><div class="power-actions"><button type="button" id="off">Off</button><button type="button" id="logout">Logout</button></div></div>
+  <div id="entry">
+    <h2 id="greeting">Welcome back</h2>
+    <div class="modes" role="group" aria-label="Choose account mode"><button type="button" id="signin" aria-pressed="true">Login</button><button type="button" id="signup" aria-pressed="false">Sign Up</button></div>
+    <form id="form" onsubmit="return false" autocomplete="off" novalidate>
+      <div class="fields">
+        <div id="name-row" class="name-row" aria-hidden="true" inert><div><label class="field">Name<input id="name" type="text" placeholder="Your name" disabled></label></div></div>
+        <label class="field">Email<input id="email" type="email" placeholder="you@example.com" autocomplete="off"></label>
+        <label class="field">Password<input id="password" type="password" placeholder="Enter a password" autocomplete="off"></label>
       </div>
-    </section>
-  </main>
-  <footer class="endcap"><span>Nitin Mishra · US IT Recruiter</span><span>DESIGN STUDY / MY LOGIN</span></footer>
+      <button class="action" type="submit" id="action">Log In</button>
+      <p class="notice">Runs on this page only. Don’t enter a real password.</p>
+      <p class="message" id="message" role="status"></p>
+    </form>
+  </div>
+  <div id="session" hidden><h2>Welcome</h2><p class="muted">Session opened on this page. No information was sent.</p></div>
+</section>
 </div>
+</main>
 <script>
 (() => {
   'use strict';
-  const id = value => document.getElementById(value);
-  const studio = id('studio'), portal = id('portal'), standby = id('standby');
-  const toggle = id('switch'), caption = id('switch-caption');
-  const enter = id('login-mode'), join = id('signup-mode'), names = id('name-row');
-  const name = id('demo-name'), mail = id('demo-mail'), pass = id('demo-pass'), message = id('message');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let lit = false, signup = false, focusTimer = 0;
-
-  function showLamp(value) {
-    lit = value;
-    studio.classList.toggle('lit', lit);
-    toggle.setAttribute('aria-expanded', String(lit));
-    caption.textContent = lit ? 'Turn lamp off' : 'Turn lamp on';
-    portal.inert = !lit;
-    portal.setAttribute('aria-hidden', String(!lit));
-    standby.setAttribute('aria-hidden', String(lit));
-    clearTimeout(focusTimer);
-    if (lit && matchMedia('(max-width: 760px)').matches) {
-      focusTimer = setTimeout(() => {
-        if (lit) portal.scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block:'nearest'});
-      }, reduced.matches ? 0 : 185);
+  const byId = id => document.getElementById(id);
+  const page = document.body, lamp = byId('lamp-set'), cord = byId('switch');
+  const card = byId('access'), identity = byId('identity'), caption = byId('switch-caption');
+  const name = byId('name'), email = byId('email'), password = byId('password');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const tones = ['181,194,205','163,183,201','175,166,198','166,185,172','197,163,169','205,183,154','150,182,181'];
+  let tone = -1, signup = false, drag = null, quietClick = false, slide = null, powerTimer = 0;
+  function illuminate() {
+    if (page.classList.contains('power-cut')) return;
+    const starting = tone < 0;
+    const start = starting ? lamp.getBoundingClientRect() : null;
+    tone = (tone + 1) % tones.length;
+    document.documentElement.style.setProperty('--accent',tones[tone]);
+    page.classList.add('lit'); card.inert = false;
+    identity.setAttribute('aria-hidden','false'); card.setAttribute('aria-hidden','false');
+    cord.setAttribute('aria-expanded','true'); cord.setAttribute('aria-label','Pull the cord to change the colour');
+    caption.textContent = 'pull again to change colour';
+    if (starting && !reduce.matches && lamp.animate) {
+      const end = lamp.getBoundingClientRect();
+      if (Math.abs(start.left-end.left)+Math.abs(start.top-end.top)>1) {
+        slide = lamp.animate([{transform:'translate('+(start.left-end.left)+'px,'+(start.top-end.top)+'px)'},{transform:'none'}],
+          {duration:1000,easing:'cubic-bezier(.24,.72,.28,1)'});
+      }
     }
   }
-
-  function selectMode(next) {
+  function mode(next) {
     signup = next;
-    portal.dataset.mode = signup ? 'signup' : 'login';
-    enter.setAttribute('aria-pressed', String(!signup));
-    join.setAttribute('aria-pressed', String(signup));
-    names.inert = !signup;
-    names.setAttribute('aria-hidden', String(!signup));
+    byId('signin').setAttribute('aria-pressed',String(!signup));
+    byId('signup').setAttribute('aria-pressed',String(signup));
+    card.dataset.mode = signup?'signup':'login';
+    byId('name-row').inert = !signup;
+    byId('name-row').setAttribute('aria-hidden',String(!signup));
     name.disabled = !signup;
-    id('portal-title').textContent = signup ? 'Create a demo account' : 'Welcome back';
-    id('portal-detail').textContent = signup ? 'Preview the sign-up flow with sample details.' : 'Try the sign-in flow with sample details.';
-    id('form-action').textContent = signup ? 'Try sign up' : 'Try sign in';
-    message.textContent = '';
+    byId('greeting').textContent = signup?'Create an account':'Welcome back';
+    byId('action').textContent = signup?'Sign Up':'Log In';
+    byId('message').textContent = '';
   }
-
-  toggle.addEventListener('click', () => showLamp(!lit));
-  enter.addEventListener('click', () => selectMode(false));
-  join.addEventListener('click', () => selectMode(true));
-  id('sample').addEventListener('click', () => {
-    if (signup) name.value = 'Sample User';
-    mail.value = 'sample@example.com';
-    pass.value = 'demo-only';
-    message.textContent = 'Sample details filled.';
+  function cutPower(logout) {
+    if (tone < 0) return;
+    page.classList.add('power-cut');
+    clearTimeout(powerTimer);
+    if(slide) slide.cancel();
+    slide=null; tone=-1;
+    page.classList.remove('lit'); card.inert=true;
+    card.setAttribute('aria-hidden','true'); identity.setAttribute('aria-hidden','true');
+    cord.setAttribute('aria-expanded','false'); cord.setAttribute('aria-label','Pull the cord to start');
+    caption.textContent = 'pull the cord to start';
+    password.value = '';
+    if(logout) {
+      name.value=''; email.value='';
+      byId('session').hidden=true; byId('entry').hidden=false; mode(false);
+    }
+    window.scrollTo({top:0,behavior:'instant'});
+    powerTimer=setTimeout(()=>{
+      page.classList.remove('power-cut'); cord.focus({preventScroll:true});
+    },reduce.matches?70:220);
+  }
+  cord.addEventListener('pointerdown',e=>{
+    if (e.button!==0 || drag) return;
+    drag={id:e.pointerId,y:e.clientY,amount:0};
+    cord.setPointerCapture?.(e.pointerId); quietClick=false;
   });
-  id('demo-form').addEventListener('submit', event => {
-    event.preventDefault();
-    if (!lit) return;
-    if (signup && !name.value.trim()) { message.textContent = 'Enter a sample name.'; name.focus(); return; }
-    if (!mail.value || !mail.validity.valid) { message.textContent = 'Enter a valid sample email.'; mail.focus(); return; }
-    if (!pass.value) { message.textContent = 'Enter a sample password.'; pass.focus(); return; }
-    pass.value = '';
-    message.textContent = signup ? 'Sign-up demo complete. No account was created.' : 'Sign-in demo complete. No information was sent.';
+  cord.addEventListener('pointermove',e=>{
+    if (drag?.id!==e.pointerId) return;
+    drag.amount=Math.max(-20,Math.min(46,e.clientY-drag.y));
+    lamp.style.setProperty('--pull',Math.max(0,drag.amount)+'px');
+  });
+  function endDrag(e,activated) {
+    if (drag?.id!==e.pointerId) return;
+    const amount=drag.amount;
+    quietClick=Math.abs(amount)>7 || !activated;
+    drag=null;
+    lamp.style.setProperty('--pull','0px');
+    if(activated && amount>=16) illuminate();
+    if(quietClick) setTimeout(()=>{quietClick=false},130);
+  }
+  cord.addEventListener('pointerup',e=>endDrag(e,true));
+  cord.addEventListener('pointercancel',e=>endDrag(e,false));
+  cord.addEventListener('click',e=>{if (!quietClick || !e.detail) illuminate()});
+  byId('off').addEventListener('click',()=>cutPower(false));
+  byId('logout').addEventListener('click',()=>cutPower(true));
+  byId('signin').addEventListener('click',()=>mode(false));
+  byId('signup').addEventListener('click',()=>mode(true));
+  byId('form').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(tone<0)return;
+    const problem=signup&&!name.value.trim() ? [name,'Enter your name.'] :
+      !email.value || !email.validity.valid ? [email,'Enter a valid email.'] :
+      !password.value ? [password,'Enter a password.'] : null;
+    if(problem) {byId('message').textContent=problem[1]; problem[0].focus(); return;}
+    password.value='';
+    byId('entry').hidden=true; byId('session').hidden=false;
+    byId('logout').focus();
   });
 })();
+</script>
+<script>
+(() => {
+  'use strict';
+  const canvas = document.getElementById('galaxy');
+  const g = canvas.getContext('2d');
+  const haze = document.createElement('canvas');
+  const hg = haze.getContext('2d');
+  if (!g || !hg) return;
+  const less = matchMedia('(prefers-reduced-motion: reduce)');
+  const colors = ['200,220,255','226,208,255','249,233,219','171,207,255'];
+  const waves = [];
+  let field = [], w = 0, h = 0, scale = 1, frame = 0, resizeFrame = 0;
+  const clamp = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
+  const paint = (color,a) => 'rgba('+color+','+clamp(a,0,1)+')';
+
+  function resize() {
+    w = Math.max(1,innerWidth); h = Math.max(1,innerHeight);
+    scale = Math.min(devicePixelRatio || 1,2);
+    canvas.width = haze.width = Math.round(w*scale);
+    canvas.height = haze.height = Math.round(h*scale);
+    hg.setTransform(scale,0,0,scale,0,0);
+    g.setTransform(scale,0,0,scale,0,0);
+    let seed = 70399;
+    const rand = () => ((seed = (Math.imul(seed,1664525)+1013904223) >>> 0)/4294967296);
+    const bell = () => (rand()+rand()+rand()+rand()-2);
+    const cloud = (x,y,rx,ry,tint,opacity) => {
+      hg.save(); hg.translate(x,y); hg.rotate(-.42); hg.scale(rx,ry);
+      const grad = hg.createRadialGradient(0,0,0,0,0,1);
+      grad.addColorStop(0,paint(tint,opacity));
+      grad.addColorStop(.44,paint(tint,opacity*.42));
+      grad.addColorStop(1,paint(tint,0));
+      hg.fillStyle = grad; hg.fillRect(-1,-1,2,2); hg.restore();
+    };
+    cloud(w*.56,h*.49,w*.65,h*.24,'91,104,142',.26);
+    cloud(w*.28,h*.68,w*.35,h*.16,'70,73,148',.23);
+    cloud(w*.75,h*.33,w*.34,h*.14,'103,86,130',.16);
+    cloud(w*.44,h*.53,w*.3,h*.068,'171,173,207',.105);
+    field = [];
+    const count = Math.round(clamp(w*h/1750,290,800));
+    for (let i=0;i<count;i++) {
+      const inBand = i < count*.61;
+      const x = rand()*w;
+      const y = inBand ? h*(.79-.6*x/w)+bell()*Math.min(h*.22,w*.25) : rand()*h;
+      if (y<0 || y>h) continue;
+      const r = .28+Math.pow(rand(),3)*1.45;
+      field.push({x,y,r,a:(inBand?.24:.18)+rand()*.52,c:colors[i%colors.length]});
+    }
+    render(performance.now(),false);
+  }
+
+  function render(now,advance) {
+    if (document.body.classList.contains('power-cut')) waves.length = 0;
+    const moving = [];
+    for (let i=waves.length-1;i>=0;i--) {
+      const q=waves[i], age=now-q.at;
+      if (age>=q.life) { waves.splice(i,1); continue; }
+      const p=clamp(age/q.life,0,1);
+      moving.push({q,p,r:less.matches ? 44 : q.reach*(p*p*(3-2*p)),fade:Math.pow(1-p,1.12)});
+    }
+    g.clearRect(0,0,w,h); g.drawImage(haze,0,0,w,h);
+    for (const s of field) {
+      let dx=0,dy=0,bright=0;
+      for (const v of moving) {
+        const x=s.x-v.q.x,y=s.y-v.q.y,dist=Math.hypot(x,y);
+        const hit=Math.max(0,1-Math.abs(dist-v.r)/Math.max(26,v.r*.14))*v.fade;
+        if (!less.matches && dist>1) {dx+=(x/dist)*hit*21;dy+=(y/dist)*hit*21;}
+        bright+=hit*.65;
+      }
+      g.fillStyle=paint(s.c,s.a+bright);
+      g.fillRect(s.x+dx,s.y+dy,s.r+(bright*.7),s.r+(bright*.7));
+      if(s.r>1.55 || bright>.42){
+        g.fillStyle=paint(s.c,(s.a+bright)*.31);
+        g.fillRect(s.x+dx-2,s.y+dy+.2,5,1);
+        g.fillRect(s.x+dx+.2,s.y+dy-2,1,5);
+      }
+    }
+    for (const v of moving) {
+      const {q,p,r,fade}=v;
+      g.save();
+      g.lineWidth=1;
+      for (let i=0;i<(less.matches?1:2);i++) {
+        g.strokeStyle=paint(i?'184,171,250':'201,228,255',fade*(i?.17:.29));
+        g.beginPath();g.arc(q.x,q.y,Math.max(1,r*(1-.19*i)),0,Math.PI*2);g.stroke();
+      }
+      for (const a of q.dots){
+        const spread=less.matches ? 24 : (12+r)*a.speed;
+        const x=q.x+Math.cos(a.theta)*spread,y=q.y+Math.sin(a.theta)*spread;
+        g.fillStyle=paint(a.c,fade*a.a);
+        g.beginPath();g.arc(x,y,Math.max(.4,a.size*(1-p*.54)),0,Math.PI*2);g.fill();
+      }
+      g.restore();
+    }
+    if (advance) frame = waves.length ? requestAnimationFrame(t=>render(t,true)) : 0;
+  }
+
+  document.addEventListener('click',e=>{
+    if (!e.detail || e.button!==0 || document.body.classList.contains('power-cut')) return;
+    const reach = Math.min(1050,Math.max(240,Math.hypot(w,h)*.78));
+    const dots = Array.from({length:less.matches?12:40},(_,i)=>({
+      theta:i*(Math.PI*2)/(less.matches?12:40)+(Math.random()-.5)*.18,
+      speed:.5+Math.random()*.64,size:.65+Math.random()*1.65,a:.38+Math.random()*.61,c:colors[i%colors.length]
+    }));
+    if(waves.length>=4) waves.shift();
+    waves.push({x:e.clientX,y:e.clientY,at:performance.now(),reach,life:less.matches?210:4200,dots});
+    if(!frame) frame=requestAnimationFrame(t=>render(t,true));
+  },{capture:true,passive:true});
+  window.addEventListener('resize',()=>{
+    if(resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resize();});
+  },{passive:true});
+  resize();
+})();
+
 </script>
 </body>
 </html>
