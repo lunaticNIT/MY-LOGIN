@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitin Mishra | US IT Recruiter</title>
+<meta name="description" content="Nitin Mishra, US IT Recruiter. A pull-cord lighting interface.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--accent:181,194,205;--ink:#edeeef;--muted:#aeb4bd;--canvas:#101217;--pace:cubic-bezier(.19,.7,.24,1);font:400 15px/1.52 "DM Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100svh;background:var(--canvas);color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:4px}
+#galaxy{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.58;transition:opacity .55s ease}
+.lit #galaxy{opacity:.75}.power-cut #galaxy{visibility:hidden}.power-cut::after{content:"";position:fixed;inset:0;background:#000;z-index:99}
+.shell{position:relative;z-index:1;width:min(960px,calc(100% - 32px));margin:auto;min-height:100svh;padding:38px 0 33px}
+.identity{text-align:center;padding:10px 0 20px}
+.identity h1{margin:0;font-size:clamp(2.3rem,6vw,4.15rem);font-weight:500;letter-spacing:-.062em;line-height:1.05;color:#ecebe8}
+.identity p{margin:12px 0 0;font-size:.82rem;font-weight:600;letter-spacing:.18em;color:rgb(var(--accent));transition:color .48s}
+.stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.05fr);justify-items:center;align-items:center;gap:clamp(22px,6vw,86px);padding:34px 14px 24px}
+body:not(.lit) .shell{display:grid;align-items:center}
+body:not(.lit) .stage{grid-template-columns:minmax(0,1fr);padding:0}
+body:not(.lit) .identity,body:not(.lit) .card{display:none}
+.lit .identity{animation:arrive .62s var(--pace) both}
+.lit .card{animation:arrive .57s .2s var(--pace) both}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lamp-set{--pull:0px;position:relative;width:min(320px,74vw);aspect-ratio:320/270;transform-origin:center;isolation:isolate}
+.pull-lamp{width:100%;height:100%;overflow:visible;display:block}
+.lamp-spill{opacity:0;transition:opacity .6s var(--pace)}
+.lit .lamp-spill{opacity:.84}
+.lit-glass{opacity:0;transition:opacity .44s ease}
+.lit .lit-glass{opacity:.92}
+body:not(.lit) .pull-lamp :is(path,rect,ellipse):not(.lamp-spill):not(.lit-glass){fill:none;stroke:#84909d;stroke-width:1;stroke-opacity:.72;vector-effect:non-scaling-stroke}
+.pull-line{position:absolute;left:67%;top:49%;width:2px;height:calc(22% + var(--pull));transform:translateX(-50%);background:repeating-linear-gradient(#afb8c3 0 3px,transparent 3px 5px);pointer-events:none}
+.pull-handle{position:absolute;top:71%;left:67%;width:48px;height:48px;transform:translate(-50%,calc(-50% + var(--pull)));display:grid;place-items:center;padding:0;background:transparent;border:0;border-radius:50%;cursor:grab;touch-action:none}
+.pull-handle span{height:17px;width:13px;border-radius:7px;border:1px solid #bbc4cc;background:#1b2129;box-shadow:0 0 0 5px #aab7c218;transition:background .5s,box-shadow .5s}
+.pull-handle:active{cursor:grabbing}.lit .pull-handle span{background:rgb(var(--accent));box-shadow:0 0 19px rgba(var(--accent),.45)}
+.pull-caption{position:absolute;inset:auto 0 0;margin:0;text-align:center;color:#f5f5f58a;font-size:.77rem;letter-spacing:.09em;pointer-events:none}
+.card{width:min(100%,404px);padding:25px clamp(19px,4vw,30px);border:1px solid #393f49;border-radius:23px;background:linear-gradient(148deg,#252a33fa,#191d25fa);box-shadow:0 24px 65px #05060999}
+.card-bar{display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:32px}
+.status{color:rgb(var(--accent));font-size:.68rem;font-weight:700;letter-spacing:.14em}
+.power-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.power-actions button{min-height:32px;white-space:nowrap;border-radius:8px;border:1px solid #545b66;color:var(--ink);background:transparent;padding:4px 9px;font-size:.76rem}
+.power-actions button:hover{background:#373d47}
+.card h2{font-size:clamp(1.7rem,4vw,2.15rem);line-height:1.08;margin:18px 0 8px;font-weight:500;letter-spacing:-.04em}
+.muted{font-size:.82rem;color:var(--muted);margin:0 0 14px}
+.modes{display:flex;gap:5px;padding:4px;margin:15px 0 14px;background:#12161d;border-radius:10px}
+.modes button{flex:1;padding:7px 8px;border:0;border-radius:7px;background:none;color:var(--muted);font-size:.82rem;font-weight:600}
+.modes button[aria-pressed="true"]{background:#303640;color:rgb(var(--accent))}
+.fields{display:grid;gap:10px}.name-row{display:grid;grid-template-rows:0fr;opacity:0;margin-bottom:-10px;transition:grid-template-rows .34s var(--pace),opacity .16s}
+.name-row>div{overflow:hidden}.name-row .field{margin-bottom:10px}
+.card[data-mode="signup"] .name-row{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .34s var(--pace),opacity .26s .08s}
+.field{display:grid;gap:5px;font-size:.79rem;font-weight:600}.field input{min-width:0;width:100%;min-height:43px;border:1px solid #4b5360;border-radius:10px;background:#151920;color:var(--ink);padding:9px 11px}
+.field input::placeholder{color:#9da4ae}.action{margin-top:15px;width:100%;min-height:43px;border:0;border-radius:10px;background:rgb(var(--accent));color:#141820;font-weight:700;transition:background .48s}
+.notice{margin:10px 0 0;color:var(--muted);font-size:.73rem}
+.message{margin:6px 0 0;font-size:.77rem;color:#eed1c1;min-height:1.4em}
+@media(max-width:720px){.shell{padding-top:26px}.stage{grid-template-columns:1fr;gap:11px;padding-top:6px}.identity{padding-bottom:9px}.lamp-set{width:min(275px,65vw)}.card{margin-inline:auto}.lit .card{animation-name:appear}@keyframes appear{from{opacity:0}to{opacity:1}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="galaxy" aria-hidden="true"></canvas>
+<main class="shell">
+<header class="identity" id="identity" aria-hidden="true">
+  <h1>Nitin Mishra</h1><p>US IT Recruiter</p>
+</header>
+<div class="stage">
+<div class="lamp-set" id="lamp-set">
+        <svg class="pull-lamp" viewBox="0 0 320 270" aria-hidden="true">
+          <defs>
+            <linearGradient id="smoked" x2="1" y2="1"><stop stop-color="#615877"/><stop offset=".55" stop-color="#32283d"/><stop offset="1" stop-color="#231b2d"/></linearGradient>
+            <radialGradient id="glass"><stop stop-color="#f6f5f0"/><stop offset=".62" stop-color="rgb(var(--accent))"/><stop offset="1" stop-color="#65727d"/></radialGradient>
+            <radialGradient id="spill"><stop stop-color="rgb(var(--accent))" stop-opacity=".6"/><stop offset="1" stop-color="rgb(var(--accent))" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse class="lamp-spill" cx="160" cy="157" rx="151" ry="110" fill="url(#spill)"/>
+          <path d="M160 9v45" stroke="#716481" stroke-width="4"/><rect x="139" y="7" width="42" height="7" rx="3.5" fill="#766581"/>
+          <rect x="150" y="48" width="20" height="22" rx="5" fill="#c6a490"/>
+          <path d="M85 111c0-27 29-44 75-44s75 17 75 44v18H85z" fill="url(#smoked)" stroke="#8c7597"/>
+          <path d="M103 101c9-12 28-19 51-20" fill="none" stroke="#b4a1c9" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="160" cy="129" rx="75" ry="16" fill="#594563"/>
+          <path class="lit-glass" d="M112 131a48 30 0 0 0 96 0z" fill="url(#glass)"/>
+          <ellipse cx="160" cy="128" rx="75" ry="15" fill="none" stroke="#b394af" stroke-width="1.5"/>
+        </svg>
+        <span class="pull-line" aria-hidden="true"></span>
+        <button type="button" class="pull-handle" id="switch" aria-label="Pull cord to turn lamp on" aria-controls="access" aria-expanded="false"><span aria-hidden="true"></span></button>
+        <p class="pull-caption" id="switch-caption">pull the cord to start</p>
+      </div>
+<section class="card" id="access" data-mode="login" aria-hidden="true" aria-label="Account access" inert>
+  <div class="card-bar"><span class="status">ACCOUNT ACCESS</span><div class="power-actions"><button type="button" id="off">Off</button><button type="button" id="logout">Logout</button></div></div>
+  <div id="entry">
+    <h2 id="greeting">Welcome back</h2>
+    <div class="modes" role="group" aria-label="Choose account mode"><button type="button" id="signin" aria-pressed="true">Login</button><button type="button" id="signup" aria-pressed="false">Sign Up</button></div>
+    <form id="form" onsubmit="return false" autocomplete="off" novalidate>
+      <div class="fields">
+        <div id="name-row" class="name-row" aria-hidden="true" inert><div><label class="field">Name<input id="name" type="text" value="Alex Rivera" readonly disabled></label></div></div>
+        <label class="field">Email<input id="email" type="email" value="alex@example.test" readonly></label>
+        <label class="field">Password<input id="password" type="text" value="••••••••" readonly></label>
+      </div>
+      <button class="action" type="submit" id="action">Log In</button>
+      <p class="notice">Uses a fictional account. No data is collected or sent.</p>
+      <p class="message" id="message" role="status"></p>
+    </form>
+  </div>
+  <div id="session" hidden><h2>Welcome</h2><p class="muted">Session opened on this page. No information was sent.</p></div>
+</section>
+</div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const page = document.body, lamp = byId('lamp-set'), cord = byId('switch');
+  const card = byId('access'), identity = byId('identity'), caption = byId('switch-caption');
+  const name = byId('name');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const tones = ['181,194,205','163,183,201','175,166,198','166,185,172','197,163,169','205,183,154','150,182,181'];
+  let tone = -1, signup = false, drag = null, quietClick = false, slide = null, powerTimer = 0;
+  function illuminate() {
+    if (page.classList.contains('power-cut')) return;
+    const starting = tone < 0;
+    const start = starting ? lamp.getBoundingClientRect() : null;
+    tone = (tone + 1) % tones.length;
+    document.documentElement.style.setProperty('--accent',tones[tone]);
+    page.classList.add('lit'); card.inert = false;
+    identity.setAttribute('aria-hidden','false'); card.setAttribute('aria-hidden','false');
+    cord.setAttribute('aria-expanded','true'); cord.setAttribute('aria-label','Pull the cord to change the colour');
+    caption.textContent = 'pull again to change colour';
+    if (starting && !reduce.matches && lamp.animate) {
+      const end = lamp.getBoundingClientRect();
+      if (Math.abs(start.left-end.left)+Math.abs(start.top-end.top)>1) {
+        slide = lamp.animate([{transform:'translate('+(start.left-end.left)+'px,'+(start.top-end.top)+'px)'},{transform:'none'}],
+          {duration:1000,easing:'cubic-bezier(.24,.72,.28,1)'});
+      }
+    }
+  }
+  function mode(next) {
+    signup = next;
+    byId('signin').setAttribute('aria-pressed',String(!signup));
+    byId('signup').setAttribute('aria-pressed',String(signup));
+    card.dataset.mode = signup?'signup':'login';
+    byId('name-row').inert = !signup;
+    byId('name-row').setAttribute('aria-hidden',String(!signup));
+    name.disabled = !signup;
+    byId('greeting').textContent = signup?'Create an account':'Welcome back';
+    byId('action').textContent = signup?'Sign Up':'Log In';
+    byId('message').textContent = '';
+  }
+  function cutPower(logout) {
+    if (tone < 0) return;
+    page.classList.add('power-cut');
+    clearTimeout(powerTimer);
+    if(slide) slide.cancel();
+    slide=null; tone=-1;
+    page.classList.remove('lit'); card.inert=true;
+    card.setAttribute('aria-hidden','true'); identity.setAttribute('aria-hidden','true');
+    cord.setAttribute('aria-expanded','false'); cord.setAttribute('aria-label','Pull the cord to start');
+    caption.textContent = 'pull the cord to start';
+    if(logout) {
+      byId('session').hidden=true; byId('entry').hidden=false; mode(false);
+    }
+    window.scrollTo({top:0,behavior:'instant'});
+    powerTimer=setTimeout(()=>{
+      page.classList.remove('power-cut'); cord.focus({preventScroll:true});
+    },reduce.matches?70:220);
+  }
+  cord.addEventListener('pointerdown',e=>{
+    if (e.button!==0 || drag) return;
+    drag={id:e.pointerId,y:e.clientY,amount:0};
+    cord.setPointerCapture?.(e.pointerId); quietClick=false;
+  });
+  cord.addEventListener('pointermove',e=>{
+    if (drag?.id!==e.pointerId) return;
+    drag.amount=Math.max(-20,Math.min(46,e.clientY-drag.y));
+    lamp.style.setProperty('--pull',Math.max(0,drag.amount)+'px');
+  });
+  function endDrag(e,activated) {
+    if (drag?.id!==e.pointerId) return;
+    const amount=drag.amount;
+    quietClick=Math.abs(amount)>7 || !activated;
+    drag=null;
+    lamp.style.setProperty('--pull','0px');
+    if(activated && amount>=16) illuminate();
+    if(quietClick) setTimeout(()=>{quietClick=false},130);
+  }
+  cord.addEventListener('pointerup',e=>endDrag(e,true));
+  cord.addEventListener('pointercancel',e=>endDrag(e,false));
+  cord.addEventListener('click',e=>{if (!quietClick || !e.detail) illuminate()});
+  byId('off').addEventListener('click',()=>cutPower(false));
+  byId('logout').addEventListener('click',()=>cutPower(true));
+  byId('signin').addEventListener('click',()=>mode(false));
+  byId('signup').addEventListener('click',()=>mode(true));
+  byId('form').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(tone<0)return;
+    byId('entry').hidden=true; byId('session').hidden=false;
+    byId('logout').focus();
+  });
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const canvas = document.getElementById('galaxy');
+  const g = canvas.getContext('2d');
+  const haze = document.createElement('canvas');
+  const hg = haze.getContext('2d');
+  if (!g || !hg) return;
+  const less = matchMedia('(prefers-reduced-motion: reduce)');
+  const colors = ['200,220,255','226,208,255','249,233,219','171,207,255'];
+  const waves = [];
+  let field = [], w = 0, h = 0, scale = 1, frame = 0, resizeFrame = 0;
+  const clamp = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
+  const paint = (color,a) => 'rgba('+color+','+clamp(a,0,1)+')';
+
+  function resize() {
+    w = Math.max(1,innerWidth); h = Math.max(1,innerHeight);
+    scale = Math.min(devicePixelRatio || 1,2);
+    canvas.width = haze.width = Math.round(w*scale);
+    canvas.height = haze.height = Math.round(h*scale);
+    hg.setTransform(scale,0,0,scale,0,0);
+    g.setTransform(scale,0,0,scale,0,0);
+    let seed = 70399;
+    const rand = () => ((seed = (Math.imul(seed,1664525)+1013904223) >>> 0)/4294967296);
+    const bell = () => (rand()+rand()+rand()+rand()-2);
+    const cloud = (x,y,rx,ry,tint,opacity) => {
+      hg.save(); hg.translate(x,y); hg.rotate(-.42); hg.scale(rx,ry);
+      const grad = hg.createRadialGradient(0,0,0,0,0,1);
+      grad.addColorStop(0,paint(tint,opacity));
+      grad.addColorStop(.44,paint(tint,opacity*.42));
+      grad.addColorStop(1,paint(tint,0));
+      hg.fillStyle = grad; hg.fillRect(-1,-1,2,2); hg.restore();
+    };
+    cloud(w*.56,h*.49,w*.65,h*.24,'91,104,142',.26);
+    cloud(w*.28,h*.68,w*.35,h*.16,'70,73,148',.23);
+    cloud(w*.75,h*.33,w*.34,h*.14,'103,86,130',.16);
+    cloud(w*.44,h*.53,w*.3,h*.068,'171,173,207',.105);
+    field = [];
+    const count = Math.round(clamp(w*h/1750,290,800));
+    for (let i=0;i<count;i++) {
+      const inBand = i < count*.61;
+      const x = rand()*w;
+      const y = inBand ? h*(.79-.6*x/w)+bell()*Math.min(h*.22,w*.25) : rand()*h;
+      if (y<0 || y>h) continue;
+      const r = .28+Math.pow(rand(),3)*1.45;
+      field.push({x,y,r,a:(inBand?.24:.18)+rand()*.52,c:colors[i%colors.length]});
+    }
+    render(performance.now(),false);
+  }
+
+  function render(now,advance) {
+    if (document.body.classList.contains('power-cut')) waves.length = 0;
+    const moving = [];
+    for (let i=waves.length-1;i>=0;i--) {
+      const q=waves[i], age=now-q.at;
+      if (age>=q.life) { waves.splice(i,1); continue; }
+      const p=clamp(age/q.life,0,1);
+      moving.push({q,p,r:less.matches ? 44 : q.reach*(p*p*(3-2*p)),fade:Math.pow(1-p,1.12)});
+    }
+    g.clearRect(0,0,w,h); g.drawImage(haze,0,0,w,h);
+    for (const s of field) {
+      let dx=0,dy=0,bright=0;
+      for (const v of moving) {
+        const x=s.x-v.q.x,y=s.y-v.q.y,dist=Math.hypot(x,y);
+        const hit=Math.max(0,1-Math.abs(dist-v.r)/Math.max(26,v.r*.14))*v.fade;
+        if (!less.matches && dist>1) {dx+=(x/dist)*hit*21;dy+=(y/dist)*hit*21;}
+        bright+=hit*.65;
+      }
+      g.fillStyle=paint(s.c,s.a+bright);
+      g.fillRect(s.x+dx,s.y+dy,s.r+(bright*.7),s.r+(bright*.7));
+      if(s.r>1.55 || bright>.42){
+        g.fillStyle=paint(s.c,(s.a+bright)*.31);
+        g.fillRect(s.x+dx-2,s.y+dy+.2,5,1);
+        g.fillRect(s.x+dx+.2,s.y+dy-2,1,5);
+      }
+    }
+    for (const v of moving) {
+      const {q,p,r,fade}=v;
+      g.save();
+      g.lineWidth=1;
+      for (let i=0;i<(less.matches?1:2);i++) {
+        g.strokeStyle=paint(i?'184,171,250':'201,228,255',fade*(i?.17:.29));
+        g.beginPath();g.arc(q.x,q.y,Math.max(1,r*(1-.19*i)),0,Math.PI*2);g.stroke();
+      }
+      for (const a of q.dots){
+        const spread=less.matches ? 24 : (12+r)*a.speed;
+        const x=q.x+Math.cos(a.theta)*spread,y=q.y+Math.sin(a.theta)*spread;
+        g.fillStyle=paint(a.c,fade*a.a);
+        g.beginPath();g.arc(x,y,Math.max(.4,a.size*(1-p*.54)),0,Math.PI*2);g.fill();
+      }
+      g.restore();
+    }
+    if (advance) frame = waves.length ? requestAnimationFrame(t=>render(t,true)) : 0;
+  }
+
+  document.addEventListener('click',e=>{
+    if (!e.detail || e.button!==0 || document.body.classList.contains('power-cut')) return;
+    const reach = Math.min(1050,Math.max(240,Math.hypot(w,h)*.78));
+    const dots = Array.from({length:less.matches?12:40},(_,i)=>({
+      theta:i*(Math.PI*2)/(less.matches?12:40)+(Math.random()-.5)*.18,
+      speed:.5+Math.random()*.64,size:.65+Math.random()*1.65,a:.38+Math.random()*.61,c:colors[i%colors.length]
+    }));
+    if(waves.length>=4) waves.shift();
+    waves.push({x:e.clientX,y:e.clientY,at:performance.now(),reach,life:less.matches?210:4200,dots});
+    if(!frame) frame=requestAnimationFrame(t=>render(t,true));
+  },{capture:true,passive:true});
+  window.addEventListener('resize',()=>{
+    if(resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resize();});
+  },{passive:true});
+  resize();
+})();
+
+</script>
+</body>
+</html>
